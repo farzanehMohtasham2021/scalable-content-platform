@@ -1,7 +1,7 @@
 # Scalable Content Sharing Platform
 
 ## Project Overview
-This project is a **Scalable Content Sharing Platform** built with NestJS where users can create, consume, and share content. The system should scale from 10 to 10 million users, remain fault-tolerant, and maintain high performance under heavy load.
+This project is a Scalable Content Sharing Platform where users can create, consume, and share content. The system should scale from 10 to 10 million users, remain fault-tolerant, and maintain high performance under heavy load.
 
 Real-world Examples: Medium, Twitter (X), Dev.to, Reddit (conceptually)
 
@@ -78,10 +78,96 @@ Real-world Examples: Medium, Twitter (X), Dev.to, Reddit (conceptually)
 ---
 
 ## Tech Stack
-
 - Backend: NestJS (Node.js)
 - Database: PostgreSQL / MongoDB (conceptual)
 - Cache: Redis
 - Queue / Messaging: RabbitMQ / Kafka
 - Other Services: CDN, Email, Push notifications
 
+---
+
+# نسخه فارسی
+
+## معرفی پروژه
+این پروژه یک پلتفرم اشتراک محتوای مقیاس‌پذیر است که به کاربران اجازه می‌دهد محتوا تولید و مصرف کنند. سیستم باید از ۱۰ کاربر تا ۱۰ میلیون کاربر رشد کند و در برابر خطا مقاوم باشد، با عملکرد سریع حتی زیر بار سنگین.
+
+نمونه‌های واقعی: Medium, Twitter (X), Dev.to, Reddit (در سطح مفهومی)
+
+---
+
+## اهداف کلان سیستم
+
+- مقیاس‌پذیری: افزایش کاربر بدون افت عملکرد. مقیاس افقی به جای عمودی
+- در دسترس‌بودن: سیستم حتی در صورت خرابی سرور یا دیتابیس باید کار کند
+- یکپارچگی داده: انتخاب آگاهانه بین Strong, Eventual, Weak
+- کارایی: پاسخ سریع، استفاده هوشمندانه از Cache و CDN
+
+---
+
+## نقش‌ها
+
+- کاربران عادی: ثبت‌نام/ورود، ایجاد محتوا، لایک/کامنت/فالو، دریافت نوتیفیکیشن
+- ادمین: مدیریت محتوا، حذف اسپم، مشاهده متریک‌ها، کنترل سلامت سیستم
+- سیستم‌های جانبی: سرویس ایمیل، Push notification، CDN، ابزارهای مانیتورینگ
+
+---
+
+## مسئولیت‌های اصلی سیستم
+
+1. مدیریت کاربران
+   - ثبت‌نام، ورود، احراز هویت، مدیریت پروفایل، دنبال کردن کاربران
+   - چالش‌ها: احراز هویت Stateless، مدیریت session بدون state، امنیت (JWT, Refresh Token)
+   - سیستم نباید وابسته به حافظه سرور باشد
+
+2. مدیریت محتوا
+   - عملیات CRUD روی محتوا (متن، تصویر، ویدیو)
+   - چالش‌ها: حجم زیاد داده، Pagination، Ordering (Newest, Trending)
+   - خواندن محتوا باید سریع‌تر از نوشتن باشد
+
+3. تعاملات اجتماعی
+   - لایک، کامنت، فالو، اشتراک‌گذاری
+   - چالش‌ها: جلوگیری از duplicate likes، شمارش سریع، consistency شمارنده‌ها
+   - لایک نباید کل سیستم را قفل کند
+
+4. فید محتوا
+   - فید شخصی، فید عمومی، فید ترند
+   - چالش‌ها: Fan-out on write vs read، Cache feed، Timeline generation
+   - فید باید در کمتر از 100ms آماده شود
+
+5. نوتیفیکیشن
+   - رویدادها: لایک، کامنت، فالو، منشن
+   - روش‌ها: In-app، Email، Push
+   - چالش‌ها: Async processing، Message queue، Retry mechanism
+   - نوتیفیکیشن نباید کاربر را بلاک کند
+
+6. کش و کارایی
+   - Cache: پروفایل کاربر، پست‌های محبوب، تعداد لایک‌ها
+   - چالش‌ها: Cache invalidation, Cache stampede, TTL tuning
+   - Cache باید کمک کند، نه دردسر
+
+7. پایگاه‌داده
+   - نوع داده‌ها: Transactional، Analytical
+   - چالش‌ها: Replication, Sharding, Failover
+   - DB گلوگاه اصلی است
+
+8. مقیاس‌پذیری وب‌سرور
+   - Stateless web layer، Load balancer، Health checks
+   - هر سرور قابل جایگزینی باشد
+
+9. لاگ‌ها و مانیتورینگ
+   - لاگ‌ها: Error, Access, Business events
+   - متریک‌ها: RPS، Latency، Memory، Queue depth
+   - اگر نبینی، نمی‌توانی درستش کنی
+
+10. تحمل خطا
+    - سناریوها: DB down, Cache down, Network partition, Partial failure
+    - Fail gracefully، نه crash
+
+---
+
+## فناوری‌ها
+- Backend: NestJS (Node.js)
+- پایگاه‌داده: PostgreSQL / MongoDB (در سطح مفهومی)
+- کش: Redis
+- Queue / Messaging: RabbitMQ / Kafka
+- سایر سرویس‌ها: CDN، ایمیل، Push notifications
